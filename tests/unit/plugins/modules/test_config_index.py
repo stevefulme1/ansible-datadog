@@ -1,4 +1,4 @@
-"""Unit tests for stevefulme1.datadog.config_indexe module."""
+"""Unit tests for stevefulme1.datadog.config_index module."""
 
 from __future__ import absolute_import, division, print_function
 __metaclass__ = type
@@ -6,12 +6,12 @@ __metaclass__ = type
 from unittest.mock import MagicMock, patch
 import pytest
 
-MODULE_PATH = "ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe"
+MODULE_PATH = "ansible_collections.stevefulme1.datadog.plugins.modules.config_index"
 CLIENT_PATH = "ansible_collections.stevefulme1.datadog.plugins.module_utils.api_client"
 
 
 def _build_resource(**overrides):
-    """Return a mock config_indexe resource dict."""
+    """Return a mock config_index resource dict."""
     base = {
         "id": "res-123",
         "name": "test-name",
@@ -25,7 +25,7 @@ def _build_resource(**overrides):
 
 @pytest.fixture
 def resource_args(module_args):
-    """Module args for config_indexe operations."""
+    """Module args for config_index operations."""
     module_args.update({
         "state": "present",
         "api_key": "test-api-key",
@@ -61,7 +61,7 @@ class TestGetCurrentState:
         mock_module = MagicMock()
         mock_module.params = resource_args
 
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import get_current_state
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import get_current_state
         result = get_current_state(mock_client, mock_module)
         assert result is not None
 
@@ -75,7 +75,7 @@ class TestGetCurrentState:
         mock_module = MagicMock()
         mock_module.params = resource_args
 
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import get_current_state
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import get_current_state
         result = get_current_state(mock_client, mock_module)
         assert result is None
 
@@ -89,7 +89,7 @@ class TestGetCurrentState:
         mock_module = MagicMock()
         mock_module.params = resource_args
 
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import get_current_state
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import get_current_state
         result = get_current_state(mock_client, mock_module)
         assert result is None
 
@@ -97,7 +97,7 @@ class TestGetCurrentState:
         """get_current_state returns None on API error."""
         resource_args["name"] = "test-name"
         resource_args["id"] = None
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import get_current_state
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import get_current_state
         from ansible_collections.stevefulme1.datadog.plugins.module_utils.api_client import ClientError
 
         mock_client = MagicMock()
@@ -115,26 +115,26 @@ class TestNeedsUpdate:
 
     def test_returns_true_when_no_current(self):
         """needs_update returns True when current state is None."""
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import needs_update
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import needs_update
         assert needs_update(None, {"name": "test"}) is True
 
     def test_returns_true_when_values_differ(self):
         """needs_update returns True when desired differs from current."""
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import needs_update
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import needs_update
         current = {"name": "old-name", "id": "123"}
         desired = {"name": "new-name"}
         assert needs_update(current, desired) is True
 
     def test_returns_false_when_values_match(self):
         """needs_update returns False when desired matches current."""
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import needs_update
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import needs_update
         current = {"name": "same", "id": "123"}
         desired = {"name": "same"}
         assert needs_update(current, desired) is False
 
     def test_ignores_none_values_in_desired(self):
         """needs_update ignores None values in desired dict."""
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import needs_update
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import needs_update
         current = {"name": "test", "description": "desc"}
         desired = {"name": "test", "description": None}
         assert needs_update(current, desired) is False
@@ -148,7 +148,7 @@ class TestBuildPayload:
         mock_module = MagicMock()
         mock_module.params = resource_args
 
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import build_payload
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import build_payload
         payload = build_payload(mock_module)
         assert isinstance(payload, dict)
 
@@ -162,7 +162,7 @@ class TestBuildPayload:
         mock_module = MagicMock()
         mock_module.params = resource_args
 
-        from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import build_payload
+        from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import build_payload
         payload = build_payload(mock_module)
         for v in payload.values():
             assert v is not None
@@ -187,7 +187,7 @@ class TestCreate:
 
         # Patch get_current_state to return None (new resource)
         with patch(f"{MODULE_PATH}.get_current_state", return_value=None):
-            from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import main
+            from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import main
             main()
 
         mock_module.exit_json.assert_called_once()
@@ -206,7 +206,7 @@ class TestCreate:
         mock_client_cls.return_value = mock_client
 
         with patch(f"{MODULE_PATH}.get_current_state", return_value=None):
-            from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import main
+            from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import main
             main()
 
         mock_module.exit_json.assert_called_once()
@@ -232,7 +232,7 @@ class TestDelete:
 
         existing = _build_resource()
         with patch(f"{MODULE_PATH}.get_current_state", return_value=existing):
-            from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import main
+            from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import main
             main()
 
         mock_module.exit_json.assert_called_once()
@@ -252,7 +252,7 @@ class TestDelete:
         mock_client_cls.return_value = mock_client
 
         with patch(f"{MODULE_PATH}.get_current_state", return_value=None):
-            from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import main
+            from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import main
             main()
 
         mock_module.exit_json.assert_called_once()
@@ -273,7 +273,7 @@ class TestDelete:
 
         existing = _build_resource()
         with patch(f"{MODULE_PATH}.get_current_state", return_value=existing):
-            from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import main
+            from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import main
             main()
 
         mock_module.exit_json.assert_called_once()
@@ -301,7 +301,7 @@ class TestUpdate:
         existing = _build_resource(filter="old-value")
         with patch(f"{MODULE_PATH}.get_current_state", return_value=existing), \
              patch(f"{MODULE_PATH}.needs_update", return_value=True):
-            from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import main
+            from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import main
             main()
 
         mock_module.exit_json.assert_called_once()
@@ -331,7 +331,7 @@ class TestIdempotent:
 
         with patch(f"{MODULE_PATH}.get_current_state", return_value=existing), \
              patch(f"{MODULE_PATH}.needs_update", return_value=False):
-            from ansible_collections.stevefulme1.datadog.plugins.modules.config_indexe import main
+            from ansible_collections.stevefulme1.datadog.plugins.modules.config_index import main
             main()
 
         mock_module.exit_json.assert_called_once()

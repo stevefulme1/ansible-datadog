@@ -9,18 +9,18 @@ __metaclass__ = type
 
 DOCUMENTATION = r"""
 ---
-module: config_indexe
+module: config_index
 short_description: Manage logs indexes
 version_added: "1.0.0"
 description:
-  - Create, update, and delete config_indexe resources.
+  - Create, update, and delete config_index resources.
   - Supports check mode and diff mode for safe operations.
 author:
   - "Steve Fulmer (@stevefulme1)"
 options:
   state:
     description:
-      - Desired state of the config_indexe resource.
+      - Desired state of the config_index resource.
     type: str
     choices: ['present', 'absent']
     default: present
@@ -103,8 +103,8 @@ extends_documentation_fragment:
 
 EXAMPLES = r"""
 
-- name: Create a config_indexe
-  stevefulme1.datadog.config_indexe:
+- name: Create a config_index
+  stevefulme1.datadog.config_index:
 
     filter: "example_filter"
 
@@ -113,8 +113,8 @@ EXAMPLES = r"""
     state: present
   # API: POST /api/v1/logs/config/indexes
 
-- name: Update a config_indexe
-  stevefulme1.datadog.config_indexe:
+- name: Update a config_index
+  stevefulme1.datadog.config_index:
     id: "existing_id"
 
     daily_limit: "updated_daily_limit"
@@ -138,8 +138,8 @@ EXAMPLES = r"""
     state: present
   # API:
 
-- name: Delete a config_indexe
-  stevefulme1.datadog.config_indexe:
+- name: Delete a config_index
+  stevefulme1.datadog.config_index:
     id: "existing_id"
     state: absent
   # API: DELETE /api/v1/logs/config/indexes/{name}
@@ -219,7 +219,7 @@ from ansible.module_utils.basic import AnsibleModule
 
 
 def get_current_state(client, module):
-    """Retrieve the current state of the config_indexe via GET."""
+    """Retrieve the current state of the config_index via GET."""
 
     # No single-resource GET endpoint; fall back to list + filter
     identifier = module.params.get("id")
