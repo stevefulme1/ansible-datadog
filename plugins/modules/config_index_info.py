@@ -9,19 +9,19 @@ __metaclass__ = type
 
 DOCUMENTATION = r"""
 ---
-module: config_indexe_info
-short_description: Retrieve information about config_indexe resources
+module: config_index_info
+short_description: Retrieve information about config_index resources
 version_added: "1.0.0"
 description:
-  - Retrieve a single config_indexe by its identifier, or list all config_indexe resources.
+  - Retrieve a single config_index by its identifier, or list all config_index resources.
   - This module always reports C(changed=False).
 author:
   - "Steve Fulmer (@stevefulme1)"
 options:
   id:
     description:
-      - The unique identifier of the config_indexe to retrieve.
-      - When omitted, all config_indexe resources are listed.
+      - The unique identifier of the config_index to retrieve.
+      - When omitted, all config_index resources are listed.
     type: str
     required: false
 
@@ -48,30 +48,30 @@ extends_documentation_fragment:
 """
 
 EXAMPLES = r"""
-- name: Get a specific config_indexe
-  stevefulme1.datadog.config_indexe_info:
+- name: Get a specific config_index
+  stevefulme1.datadog.config_index_info:
     id: "example_id"
   register: result
 
-- name: List all config_indexe resources
-  stevefulme1.datadog.config_indexe_info:
+- name: List all config_index resources
+  stevefulme1.datadog.config_index_info:
   register: result
 
-- name: List config_indexe resources filtered by name
-  stevefulme1.datadog.config_indexe_info:
-    name: "my_config_indexe"
+- name: List config_index resources filtered by name
+  stevefulme1.datadog.config_index_info:
+    name: "my_config_index"
   register: result
 
-- name: List config_indexe resources with pagination
-  stevefulme1.datadog.config_indexe_info:
+- name: List config_index resources with pagination
+  stevefulme1.datadog.config_index_info:
     page: 1
     page_size: 50
   register: result
 """
 
 RETURN = r"""
-config_indexes:
-  description: List of config_indexe resources matching the query.
+config_indexs:
+  description: List of config_index resources matching the query.
   returned: always
   type: list
   elements: dict
@@ -138,7 +138,7 @@ from ansible.module_utils.basic import AnsibleModule
 
 
 def fetch_single(client, identifier):
-    """Retrieve a single config_indexe by identifier."""
+    """Retrieve a single config_index by identifier."""
 
     # No single-resource GET endpoint; filter from list
     items = client.get("/api/v1/logs/config/indexes")
@@ -151,7 +151,7 @@ def fetch_single(client, identifier):
 
 
 def fetch_list(client, module):
-    """List config_indexe resources with optional filtering and pagination."""
+    """List config_index resources with optional filtering and pagination."""
 
     params = {}
 
@@ -199,7 +199,7 @@ def main():
 
     result = dict(
         changed=False,
-        config_indexes=[],
+        config_indexs=[],
     )
 
     try:
@@ -208,9 +208,9 @@ def main():
 
         if identifier is not None:
             item = fetch_single(client, identifier)
-            result["config_indexes"] = [item] if item else []
+            result["config_indexs"] = [item] if item else []
         else:
-            result["config_indexes"] = fetch_list(client, module)
+            result["config_indexs"] = fetch_list(client, module)
 
     except ClientError as e:
         module.fail_json(msg=str(e), **result)
